@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kentice Temperature Control — Refrigeration &amp; AC, Harare &amp; Kwekwe</title>
+<meta name="description" content="Kentice Temperature Control installs, services and repairs air-conditioning and refrigeration systems across Harare and Kwekwe. Call out a technician today.">
+
+<style>
+/* ============================================================
+   TOKENS
+   ============================================================ */
+:root{
+  --navy-950:#0D1526;
+  --navy-900:#111B31;
+  --navy-800:#182545;
+  --navy-700:#243josh;
+  --ice-500:#3E6FB0;
+  --ice-400:#6E93C7;
+  --emerald-500:#12A375;
+  --emerald-600:#0D8862;
+  --amber-500:#E7A23A;
+  --amber-600:#CC8A26;
+  --paper-50:#FAF8F3;
+  --paper-100:#F2EEE4;
+  --paper-200:#E7E0D1;
+  --ink-900:#14171C;
+  --ink-600:#4B5158;
+  --ink-400:#7C828B;
+  --line-soft:rgba(20,23,28,0.10);
+  --line-on-dark:rgba(255,255,255,0.14);
+
+  --font-display:'Archivo', 'Arial Narrow', sans-serif;
+  --font-body:'Inter', -apple-system, sans-serif;
+  --font-mono:'IBM Plex Mono', ui-monospace, monospace;
+
+  --radius-s:4px;
+  --radius-m:10px;
+  --space-unit:8px;
+  --container:1200px;
+}
+
+/* ============================================================
+   RESET & BASE
+   ============================================================ */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto;}
+  *,*::before,*::after{animation-duration:0.001ms !important;animation-iteration-count:1 !important;transition-duration:0.001ms !important;scroll-behavior:auto !important;}
+}
+body{
+  font-family:var(--font-body);
+  color:var(--ink-900);
+  background:var(--paper-50);
+  line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+img,svg{display:block;max-width:100%;}
+a{color:inherit;text-decoration:none;}
+button{font:inherit;cursor:pointer;border:none;background:none;color:inherit;}
+ul{list-style:none;}
+h1,h2,h3,h4{font-family:var(--font-display);font-weight:700;letter-spacing:-0.01em;line-height:1.08;color:var(--ink-900);}
+.on-dark, .on-dark h1, .on-dark h2, .on-dark h3, .on-dark h4{color:#fff;}
+p{color:var(--ink-600);}
+.on-dark p{color:rgba(255,255,255,0.72);}
+
+:focus-visible{outline:2.5px solid var(--amber-500);outline-offset:3px;}
+
+.container{max-width:var(--container);margin:0 auto;padding:0 32px;}
+@media (max-width:640px){.container{padding:0 20px;}}
+
+.section{padding:120px 0;}
+@media (max-width:900px){.section{padding:88px 0;}}
+@media (max-width:640px){.section{padding:64px 0;}}
+
+.section--dark{background:var(--navy-950);}
+.eyebrow-mark{
+  display:inline-flex;align-items:center;gap:10px;
+  font-family:var(--font-mono);font-size:13px;color:var(--emerald-600);
+  margin-bottom:18px;
+}
+.on-dark .eyebrow-mark{color:var(--amber-500);}
+.eyebrow-mark::before{content:'';width:16px;height:1.5px;background:currentColor;}
+
+.h-kicker{font-size:clamp(28px,4vw,44px);max-width:680px;}
+.lede{font-size:18px;max-width:520px;margin-top:20px;}
+
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  padding:15px 28px;border-radius:var(--radius-s);
+  font-family:var(--font-body);font-weight:600;font-size:15px;
+  transition:transform 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
+  white-space:nowrap;
+}
+.btn-primary{background:var(--emerald-500);color:#fff;box-shadow:0 1px 0 rgba(0,0,0,0.08);}
+.btn-primary:hover{background:var(--emerald-600);transform:translateY(-1px);}
+.btn-ghost{background:transparent;color:inherit;border:1.5px solid var(--line-soft);}
+.btn-ghost:hover{border-color:var(--ink-900);}
+.on-dark .btn-ghost{border-color:var(--line-on-dark);color:#fff;}
+.on-dark .btn-ghost:hover{border-color:#fff;}
+.btn-amber{background:var(--amber-500);color:var(--navy-950);}
+.btn-amber:hover{background:var(--amber-600);transform:translateY(-1px);}
+
+/* ============================================================
+   NAV
+   ============================================================ */
+.nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  padding:22px 0;
+  transition:background 0.3s ease, padding 0.3s ease, box-shadow 0.3s ease;
+}
+.nav.is-scrolled{
+  background:rgba(13,21,38,0.92);
+  backdrop-filter:blur(10px);
+  padding:14px 0;
+  box-shadow:0 1px 0 rgba(255,255,255,0.06);
+}
+.nav .container{display:flex;align-items:center;justify-content:space-between;}
+.nav-brand{display:flex;align-items:center;gap:12px;color:#fff;}
+.nav-brand-name{font-family:var(--font-display);font-weight:700;font-size:19px;letter-spacing:-0.01em;}
+.nav-brand-sub{display:block;font-family:var(--font-mono);font-size:10px;color:var(--amber-500);letter-spacing:0.04em;margin-top:1px;}
+
+.nav-links{display:flex;align-items:center;gap:36px;}
+.nav-links a{color:rgba(255,255,255,0.82);font-size:14.5px;font-weight:500;position:relative;padding:4px 0;}
+.nav-links a::after{content:'';position:absolute;left:0;bottom:0;width:0;height:1.5px;background:var(--amber-500);transition:width 0.2s ease;}
+.nav-links a:hover::after{width:100%;}
+.nav-cta{display:flex;align-items:center;gap:14px;}
+.nav-phone{display:flex;align-items:center;gap:8px;color:#fff;font-family:var(--font-mono);font-size:14px;}
+.nav-phone svg{width:15px;height:15px;flex-shrink:0;}
+
+.nav-toggle{display:none;color:#fff;width:26px;height:20px;position:relative;}
+.nav-toggle span{position:absolute;left:0;right:0;height:2px;background:#fff;transition:all 0.25s ease;}
+.nav-toggle span:nth-child(1){top:0;}
+.nav-toggle span:nth-child(2){top:9px;}
+.nav-toggle span:nth-child(3){top:18px;}
+.nav-toggle.is-open span:nth-child(1){transform:translateY(9px) rotate(45deg);}
+.nav-toggle.is-open span:nth-child(2){opacity:0;}
+.nav-toggle.is-open span:nth-child(3){transform:translateY(-9px) rotate(-45deg);}
+
+.mobile-panel{
+  position:fixed;inset:0;background:var(--navy-950);z-index:99;
+  display:flex;flex-direction:column;justify-content:center;padding:32px;
+  transform:translateY(-100%);transition:transform 0.35s cubic-bezier(.4,0,.2,1);
+}
+.mobile-panel.is-open{transform:translateY(0);}
+.mobile-panel a{display:block;color:#fff;font-family:var(--font-display);font-size:32px;font-weight:700;padding:14px 0;border-bottom:1px solid var(--line-on-dark);}
+.mobile-panel .btn{margin-top:28px;width:100%;}
+
+@media (max-width:900px){
+  .nav-links, .nav-phone{display:none;}
+  .nav-toggle{display:block;}
+}
+
+/* ============================================================
+   HERO
+   ============================================================ */
+.hero{
+  background:var(--navy-950);
+  position:relative;
+  padding:170px 0 100px;
+  overflow:hidden;
+}
+.hero::before{
+  content:'';position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 700px 500px at 85% 15%, rgba(62,111,176,0.22), transparent 60%),
+    radial-gradient(ellipse 500px 400px at 10% 90%, rgba(18,163,117,0.14), transparent 60%);
+  pointer-events:none;
+}
+.hero-grid{
+  display:grid;grid-template-columns:1.05fr 0.95fr;gap:40px;align-items:center;position:relative;z-index:2;
+}
+@media (max-width:960px){.hero-grid{grid-template-columns:1fr;}}
+
+.hero-title{font-size:clamp(38px,5.4vw,64px);color:#fff;max-width:640px;}
+.hero-title .accent{color:var(--amber-500);}
+.hero-copy{font-size:18px;color:rgba(255,255,255,0.68);max-width:480px;margin-top:22px;}
+.hero-actions{display:flex;gap:14px;margin-top:34px;flex-wrap:wrap;}
+
+.hero-strip{
+  display:flex;gap:36px;margin-top:56px;padding-top:28px;
+  border-top:1px solid var(--line-on-dark);flex-wrap:wrap;
+}
+.hero-strip-item{}
+.hero-strip-item .num{font-family:var(--font-mono);font-size:22px;color:var(--emerald-500);}
+.hero-strip-item .lbl{font-size:13px;color:rgba(255,255,255,0.55);margin-top:2px;}
+
+/* Gauge visual */
+.gauge-wrap{position:relative;display:flex;align-items:center;justify-content:center;}
+.gauge-readout{
+  position:absolute;bottom:8%;left:50%;transform:translateX(-50%);
+  text-align:center;font-family:var(--font-mono);color:#fff;
+}
+.gauge-readout .temp{font-size:15px;letter-spacing:0.05em;color:var(--amber-500);}
+.gauge-readout .status{font-size:11px;color:rgba(255,255,255,0.5);margin-top:4px;}
+#gaugeNeedle{transform-origin:200px 200px;transition:transform 1.6s cubic-bezier(.65,0,.35,1);}
+
+/* ============================================================
+   MARQUEE / TRUST LINE
+   ============================================================ */
+.trustline{
+  background:var(--paper-100);border-bottom:1px solid var(--line-soft);
+  padding:16px 0;
+}
+.trustline .container{display:flex;align-items:center;justify-content:center;gap:48px;flex-wrap:wrap;}
+.trustline-item{display:flex;align-items:center;gap:9px;font-size:13.5px;color:var(--ink-600);font-weight:500;}
+.trustline-item svg{width:16px;height:16px;color:var(--emerald-600);flex-shrink:0;}
+
+/* ============================================================
+   SERVICES
+   ============================================================ */
+.services-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:56px;}
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line-soft);border:1px solid var(--line-soft);}
+@media (max-width:860px){.services-grid{grid-template-columns:repeat(2,1fr);}}
+@media (max-width:560px){.services-grid{grid-template-columns:1fr;}}
+
+.service-card{
+  background:var(--paper-50);padding:38px 32px;
+  transition:background 0.25s ease;
+  position:relative;
+}
+.service-card:hover{background:#fff;}
+.service-card .icon-box{
+  width:46px;height:46px;border-radius:var(--radius-s);
+  display:flex;align-items:center;justify-content:center;
+  background:var(--navy-950);color:var(--amber-500);margin-bottom:22px;
+}
+.service-card .icon-box svg{width:24px;height:24px;}
+.service-card h3{font-size:19px;margin-bottom:10px;}
+.service-card p{font-size:14.5px;line-height:1.6;}
+.service-card .tag{
+  display:inline-block;margin-top:16px;font-family:var(--font-mono);font-size:11px;
+  color:var(--emerald-600);letter-spacing:0.03em;
+}
+
+/* ============================================================
+   PROCESS
+   ============================================================ */
+.process-list{margin-top:64px;}
+.process-row{
+  display:grid;grid-template-columns:90px 1fr;gap:28px;
+  padding:34px 0;border-top:1px solid var(--line-on-dark);
+  align-items:start;
+}
+.process-row:last-child{border-bottom:1px solid var(--line-on-dark);}
+.process-num{font-family:var(--font-mono);font-size:15px;color:var(--amber-500);padding-top:4px;}
+.process-body h3{font-size:22px;margin-bottom:8px;}
+.process-body p{max-width:560px;font-size:15.5px;}
+@media (max-width:640px){.process-row{grid-template-columns:44px 1fr;gap:16px;}}
+
+/* ============================================================
+   COVERAGE / SERVICE AREA
+   ============================================================ */
+.coverage-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;}
+@media (max-width:900px){.coverage-grid{grid-template-columns:1fr;gap:40px;}}
+.coverage-list{margin-top:28px;}
+.coverage-list li{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:18px 0;border-top:1px solid var(--line-soft);font-size:15.5px;
+}
+.coverage-list li:last-child{border-bottom:1px solid var(--line-soft);}
+.coverage-list .place{font-weight:600;}
+.coverage-list .note{color:var(--ink-400);font-size:13.5px;font-family:var(--font-mono);}
+
+.map-card{background:var(--navy-950);border-radius:var(--radius-m);padding:36px;position:relative;overflow:hidden;min-height:360px;}
+
+/* ============================================================
+   WHY US
+   ============================================================ */
+.why-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:2px;margin-top:56px;background:var(--line-soft);}
+@media (max-width:700px){.why-grid{grid-template-columns:1fr;}}
+.why-card{background:var(--paper-50);padding:40px;}
+.why-card .index{font-family:var(--font-mono);font-size:12px;color:var(--emerald-600);}
+.why-card h3{font-size:21px;margin:14px 0 10px;}
+.why-card p{font-size:15px;}
+
+/* ============================================================
+   FAQ
+   ============================================================ */
+.faq-wrap{max-width:760px;margin:56px auto 0;}
+.faq-item{border-top:1px solid var(--line-soft);}
+.faq-item:last-child{border-bottom:1px solid var(--line-soft);}
+.faq-q{
+  width:100%;display:flex;justify-content:space-between;align-items:center;gap:20px;
+  padding:26px 4px;text-align:left;font-family:var(--font-display);font-size:17.5px;font-weight:600;
+}
+.faq-q .plus{width:22px;height:22px;position:relative;flex-shrink:0;}
+.faq-q .plus::before, .faq-q .plus::after{content:'';position:absolute;background:var(--ink-900);top:50%;left:50%;transform:translate(-50%,-50%);transition:transform 0.25s ease;}
+.faq-q .plus::before{width:16px;height:1.5px;}
+.faq-q .plus::after{width:1.5px;height:16px;}
+.faq-item.is-open .plus::after{transform:translate(-50%,-50%) rotate(90deg);opacity:0;}
+.faq-a{max-height:0;overflow:hidden;transition:max-height 0.32s ease;}
+.faq-a-inner{padding:0 4px 26px;font-size:15px;max-width:640px;}
+.faq-item.is-open .faq-a{max-height:220px;}
+
+/* ============================================================
+   CONTACT
+   ============================================================ */
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;}
+@media (max-width:900px){.contact-grid{grid-template-columns:1fr;gap:48px;}}
+.contact-channels{margin-top:30px;display:flex;flex-direction:column;gap:0;}
+.contact-channel{
+  display:flex;align-items:center;gap:16px;padding:20px 0;border-top:1px solid var(--line-on-dark);
+}
+.contact-channel:last-child{border-bottom:1px solid var(--line-on-dark);}
+.contact-channel .ic{width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,0.08);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.contact-channel .ic svg{width:17px;height:17px;color:var(--amber-500);}
+.contact-channel .lbl{font-size:12px;color:rgba(255,255,255,0.5);font-family:var(--font-mono);}
+.contact-channel .val{font-size:16.5px;font-weight:600;color:#fff;}
+.contact-channel a.val:hover{color:var(--amber-500);}
+
+.form-card{background:#fff;border-radius:var(--radius-m);padding:40px;color:var(--ink-900);}
+.form-row{margin-bottom:20px;}
+.form-row label{display:block;font-size:13px;font-weight:600;margin-bottom:8px;color:var(--ink-900);}
+.form-row input, .form-row select, .form-row textarea{
+  width:100%;padding:13px 14px;border:1.5px solid var(--line-soft);border-radius:var(--radius-s);
+  font-family:var(--font-body);font-size:15px;background:var(--paper-50);transition:border-color 0.2s ease;
+}
+.form-row input:focus, .form-row select:focus, .form-row textarea:focus{border-color:var(--emerald-500);outline:none;}
+.form-row textarea{resize:vertical;min-height:96px;}
+.form-two{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+@media (max-width:480px){.form-two{grid-template-columns:1fr;}}
+.form-note{font-size:12.5px;color:var(--ink-400);margin-top:14px;}
+.form-success{display:none;text-align:center;padding:40px 10px;}
+.form-success.is-shown{display:block;}
+.form-success svg{width:44px;height:44px;color:var(--emerald-600);margin:0 auto 16px;}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+.footer{background:#0A0F1C;padding:64px 0 28px;}
+.footer-top{display:flex;justify-content:space-between;gap:40px;flex-wrap:wrap;padding-bottom:48px;border-bottom:1px solid var(--line-on-dark);}
+.footer-brand p{max-width:280px;margin-top:14px;font-size:14px;}
+.footer-cols{display:flex;gap:64px;flex-wrap:wrap;}
+.footer-col h4{color:#fff;font-size:13px;font-family:var(--font-mono);font-weight:500;margin-bottom:16px;}
+.footer-col a{display:block;color:rgba(255,255,255,0.6);font-size:14.5px;padding:6px 0;}
+.footer-col a:hover{color:#fff;}
+.footer-bottom{display:flex;justify-content:space-between;align-items:center;padding-top:24px;flex-wrap:wrap;gap:12px;}
+.footer-bottom p{font-size:13px;color:rgba(255,255,255,0.4);}
+
+/* ============================================================
+   STICKY MOBILE CTA
+   ============================================================ */
+.sticky-cta{
+  display:none;position:fixed;bottom:0;left:0;right:0;z-index:90;
+  background:var(--navy-950);padding:12px 20px;
+  box-shadow:0 -4px 20px rgba(0,0,0,0.25);
+  gap:10px;
+}
+@media (max-width:640px){.sticky-cta{display:flex;}body{padding-bottom:66px;}}
+.sticky-cta a{flex:1;}
+.sticky-cta .btn{width:100%;padding:13px;}
+
+/* ============================================================
+   SCROLL REVEAL
+   ============================================================ */
+.reveal{opacity:0;transform:translateY(22px);transition:opacity 0.7s ease, transform 0.7s ease;}
+.reveal.is-visible{opacity:1;transform:translateY(0);}
+</style>
+</head>
+<body>
+
+<!-- ============================================================
+     NAV
+     ============================================================ -->
+<nav class="nav" id="mainNav">
+  <div class="container">
+    <a href="#top" class="nav-brand">
+      <svg width="34" height="34" viewBox="0 0 48 48" fill="none">
+        <path d="M6 20L24 6L42 20" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M24 24 L24 12 A12 12 0 0 1 34.4 18 Z" fill="#3E6FB0"/>
+        <path d="M24 24 L34.4 18 A12 12 0 0 1 33.5 32 Z" fill="#E7A23A"/>
+        <path d="M24 24 L33.5 32 A12 12 0 0 1 14.5 32 Z" fill="#12A375"/>
+      </svg>
+      <span>
+        <span class="nav-brand-name">Kentice</span>
+        <span class="nav-brand-sub">TEMPERATURE CONTROL</span>
+      </span>
+    </a>
+    <div class="nav-links">
+      <a href="#services">Services</a>
+      <a href="#process">How it works</a>
+      <a href="#coverage">Service area</a>
+      <a href="#faq">FAQ</a>
+    </div>
+    <div class="nav-cta">
+      <a href="tel:+263788342896" class="nav-phone">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.362 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        078 834 2896
+      </a>
+      <a href="#contact" class="btn btn-primary">Request a call-out</a>
+    </div>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<div class="mobile-panel" id="mobilePanel">
+  <a href="#services">Services</a>
+  <a href="#process">How it works</a>
+  <a href="#coverage">Service area</a>
+  <a href="#faq">FAQ</a>
+  <a href="#contact">Contact</a>
+  <a href="tel:+263788342896" class="btn btn-amber">Call 078 834 2896</a>
+</div>
+
+<!-- ============================================================
+     HERO
+     ============================================================ -->
+<header class="hero" id="top">
+  <div class="container hero-grid">
+    <div>
+      <p class="eyebrow-mark">Harare &amp; Kwekwe · founded 2023</p>
+      <h1 class="hero-title">Cooling and heating<br>systems that keep<br><span class="accent">working, quietly.</span></h1>
+      <p class="hero-copy">Kentice Temperature Control installs, services and repairs air-conditioning and refrigeration equipment for homes and businesses — from a split-unit AC to a walk-in cold room.</p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn btn-primary">Request a call-out</a>
+        <a href="tel:+263788342896" class="btn btn-ghost">Call 078 834 2896</a>
+      </div>
+      <div class="hero-strip">
+        <div class="hero-strip-item"><div class="num">2023</div><div class="lbl">In operation since</div></div>
+        <div class="hero-strip-item"><div class="num">2</div><div class="lbl">Cities covered</div></div>
+        <div class="hero-strip-item"><div class="num">24/7</div><div class="lbl">Emergency line</div></div>
+      </div>
+    </div>
+
+    <div class="gauge-wrap">
+      <svg width="400" height="400" viewBox="0 0 400 400" style="max-width:340px;">
+        <circle cx="200" cy="200" r="170" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+        <path d="M 80 280 A 170 170 0 0 1 60 190" fill="none" stroke="#3E6FB0" stroke-width="14" stroke-linecap="round"/>
+        <path d="M 63 175 A 170 170 0 0 1 130 68" fill="none" stroke="#E7A23A" stroke-width="14" stroke-linecap="round"/>
+        <path d="M 137 63 A 170 170 0 0 1 260 63" fill="none" stroke="#12A375" stroke-width="14" stroke-linecap="round"/>
+        <path d="M 267 68 A 170 170 0 0 1 335 175" fill="none" stroke="#E7A23A" stroke-width="14" stroke-linecap="round"/>
+        <path d="M 338 190 A 170 170 0 0 1 320 280" fill="none" stroke="#3E6FB0" stroke-width="14" stroke-linecap="round"/>
+        <g id="gaugeNeedle">
+          <line x1="200" y1="200" x2="200" y2="60" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="200" cy="200" r="9" fill="#fff"/>
+        </g>
+      </svg>
+      <div class="gauge-readout">
+        <div class="temp">18°C — TARGET REACHED</div>
+        <div class="status">System stable</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ============================================================
+     TRUSTLINE
+     ============================================================ -->
+<div class="trustline">
+  <div class="container">
+    <div class="trustline-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="10"/></svg>Free written quotes</div>
+    <div class="trustline-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4.5 8-11.8V5l-8-3-8 3v5.2C4 17.5 12 22 12 22z"/></svg>Domestic &amp; commercial work</div>
+    <div class="trustline-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>Same-week appointments</div>
+  </div>
+</div>
+
+<!-- ============================================================
+     SERVICES
+     ============================================================ -->
+<section class="section" id="services">
+  <div class="container">
+    <div class="services-head reveal">
+      <div>
+        <p class="eyebrow-mark">What we do</p>
+        <h2 class="h-kicker">Every part of keeping a space at the right temperature.</h2>
+      </div>
+      <p class="lede">Tell us what's not cooling, not heating, or not installed yet — we'll tell you what it takes to fix it.</p>
+    </div>
+
+    <div class="services-grid reveal">
+      <div class="service-card">
+        <div class="icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="6" width="20" height="9" rx="1.5"/><path d="M6 15v2M18 15v2M9 15v3M15 15v3"/></svg></div>
+        <h3>AC installation</h3>
+        <p>Split-unit and ducted air-conditioning fitted for homes, offices and shops, sized correctly for the room.</p>
+        <span class="tag">DOMESTIC &amp; COMMERCIAL</span>
+      </div>
+      <div class="service-card">
+        <div class="icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4M4.9 19.1l2.8-2.8M16.3 7.7l2.8-2.8"/><circle cx="12" cy="12" r="3"/></svg></div>
+        <h3>AC servicing &amp; repair</h3>
+        <p>Regular servicing, fault-finding and repairs for units that are underperforming, leaking or noisy.</p>
+        <span class="tag">CALL-OUT AVAILABLE</span>
+      </div>
+      <div class="service-card">
+        <div class="icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="1.5"/><path d="M3 9h18M9 21V9"/></svg></div>
+        <h3>Cold rooms &amp; commercial refrigeration</h3>
+        <p>Cold room installation and repair for butcheries, restaurants, bottle stores and produce storage.</p>
+        <span class="tag">COMMERCIAL</span>
+      </div>
+      <div class="service-card">
+        <div class="icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10 2v9a4 4 0 108 0V2"/><path d="M10 2h8"/></svg></div>
+        <h3>Gas regassing</h3>
+        <p>Refrigerant top-up and full regassing when a system is running warm or has lost pressure.</p>
+        <span class="tag">DIAGNOSTIC INCLUDED</span>
+      </div>
+      <div class="service-card">
+        <div class="icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M10 6h4M9 18h.01M15 18h.01"/></svg></div>
+        <h3>Fridge &amp; freezer repair</h3>
+        <p>Household and upright fridges, chest freezers and display units diagnosed and repaired on site.</p>
+        <span class="tag">DOMESTIC</span>
+      </div>
+      <div class="service-card">
+        <div class="icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg></div>
+        <h3>Maintenance contracts</h3>
+        <p>Scheduled servicing for businesses that can't afford a system to fail without warning.</p>
+        <span class="tag">RECURRING</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     PROCESS
+     ============================================================ -->
+<section class="section section--dark on-dark" id="process">
+  <div class="container">
+    <p class="eyebrow-mark reveal">How it works</p>
+    <h2 class="h-kicker reveal">From a phone call to a working system.</h2>
+
+    <div class="process-list">
+      <div class="process-row reveal">
+        <div class="process-num">01</div>
+        <div class="process-body">
+          <h3>Describe the problem</h3>
+          <p>Call, WhatsApp or email us with what's happening — no cooling, a strange noise, or a new installation you need quoted.</p>
+        </div>
+      </div>
+      <div class="process-row reveal">
+        <div class="process-num">02</div>
+        <div class="process-body">
+          <h3>Get a call-out and a quote</h3>
+          <p>A technician comes to inspect the unit or site and gives you a written quote before any work begins.</p>
+        </div>
+      </div>
+      <div class="process-row reveal">
+        <div class="process-num">03</div>
+        <div class="process-body">
+          <h3>The work gets done</h3>
+          <p>Installation, repair or servicing is carried out and the system is tested and handed back running.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     SERVICE AREA
+     ============================================================ -->
+<section class="section" id="coverage">
+  <div class="container coverage-grid">
+    <div class="reveal">
+      <p class="eyebrow-mark">Where we work</p>
+      <h2 class="h-kicker">Based in Harare, on the road to Kwekwe.</h2>
+      <p class="lede">Kentice Temperature Control is based in Tynwald South, Harare, and takes on jobs across both cities.</p>
+      <ul class="coverage-list">
+        <li><span class="place">Harare</span><span class="note">HOME BASE — TYNWALD SOUTH</span></li>
+        <li><span class="place">Kwekwe</span><span class="note">CALL-OUT ON REQUEST</span></li>
+      </ul>
+    </div>
+
+    <div class="map-card reveal">
+      <svg width="100%" height="290" viewBox="0 0 400 290" fill="none">
+        <path d="M60 230 C 120 180, 160 120, 250 70 S 340 40, 360 30" stroke="rgba(255,255,255,0.18)" stroke-width="2" stroke-dasharray="6 8"/>
+        <circle cx="60" cy="230" r="7" fill="#12A375"/>
+        <circle cx="60" cy="230" r="14" fill="none" stroke="#12A375" stroke-width="1.5" opacity="0.5"/>
+        <text x="80" y="235" fill="#fff" font-family="IBM Plex Mono, monospace" font-size="14">Harare</text>
+        <circle cx="360" cy="30" r="7" fill="#E7A23A"/>
+        <text x="330" y="55" fill="#fff" font-family="IBM Plex Mono, monospace" font-size="14">Kwekwe</text>
+      </svg>
+      <p style="color:rgba(255,255,255,0.5);font-size:13px;margin-top:8px;">Approximate service corridor — not to scale.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     WHY US
+     ============================================================ -->
+<section class="section" style="background:var(--paper-100);">
+  <div class="container">
+    <p class="eyebrow-mark reveal">Why Kentice</p>
+    <h2 class="h-kicker reveal">A technician you can call back.</h2>
+
+    <div class="why-grid reveal">
+      <div class="why-card">
+        <p class="index">DIRECT LINE</p>
+        <h3>You speak to the person doing the work</h3>
+        <p>No call centre in between — enquiries go straight to the technician who will handle the job.</p>
+      </div>
+      <div class="why-card">
+        <p class="index">WRITTEN QUOTES</p>
+        <h3>No surprises on the invoice</h3>
+        <p>You get a quote before work starts, so you know the cost of parts and labour upfront.</p>
+      </div>
+      <div class="why-card">
+        <p class="index">BOTH SIDES OF THE JOB</p>
+        <h3>Cooling and heating, one call</h3>
+        <p>Air-conditioning, refrigeration and cold rooms are all handled by the same team.</p>
+      </div>
+      <div class="why-card">
+        <p class="index">LOCAL TO YOU</p>
+        <h3>Based where you're calling from</h3>
+        <p>Operating out of Harare with regular jobs in Kwekwe, so travel time is factored in honestly.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     FAQ
+     ============================================================ -->
+<section class="section" id="faq">
+  <div class="container">
+    <p class="eyebrow-mark reveal" style="text-align:center;display:block;">Questions</p>
+    <h2 class="h-kicker reveal" style="margin:0 auto;text-align:center;max-width:600px;">Before you call</h2>
+
+    <div class="faq-wrap reveal">
+      <div class="faq-item">
+        <button class="faq-q">Do you charge for a call-out visit? <span class="plus"></span></button>
+        <div class="faq-a"><div class="faq-a-inner">Ask when you get in touch — call-out terms depend on the location and the nature of the job, and we'll confirm this before a technician is sent.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Can you work on units you didn't install? <span class="plus"></span></button>
+        <div class="faq-a"><div class="faq-a-inner">Yes. We service, repair and regas AC and refrigeration equipment regardless of who originally installed it.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Do you take on commercial contracts? <span class="plus"></span></button>
+        <div class="faq-a"><div class="faq-a-inner">Yes — restaurants, shops and offices can arrange a recurring maintenance schedule instead of calling only when something breaks.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">How quickly can someone come out? <span class="plus"></span></button>
+        <div class="faq-a"><div class="faq-a-inner">It depends on the job and location. Send a message with the details and we'll give you a realistic timeframe straight away.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     CONTACT
+     ============================================================ -->
+<section class="section section--dark on-dark" id="contact">
+  <div class="container contact-grid">
+    <div class="reveal">
+      <p class="eyebrow-mark">Get in touch</p>
+      <h2 class="h-kicker">Tell us what needs fixing.</h2>
+      <p class="lede">Reach us directly, or send the details through the form and we'll come back to you with next steps.</p>
+
+      <div class="contact-channels">
+        <div class="contact-channel">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.362 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div>
+          <div><div class="lbl">CALL OR WHATSAPP</div><a class="val" href="tel:+263788342896">+263 78 834 2896</a></div>
+        </div>
+        <div class="contact-channel">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z"/><path d="M22 6l-10 7L2 6"/></svg></div>
+          <div><div class="lbl">EMAIL</div><a class="val" href="mailto:justinejokonya@gmail.com">justinejokonya@gmail.com</a></div>
+        </div>
+        <div class="contact-channel">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 6-9 12-9 12s-9-6-9-12a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+          <div><div class="lbl">BASED IN</div><span class="val">Tynwald South, Harare</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-card reveal">
+      <form id="quoteForm">
+        <div class="form-row">
+          <label for="fname">Name</label>
+          <input id="fname" name="name" type="text" required placeholder="Your name">
+        </div>
+        <div class="form-two">
+          <div class="form-row">
+            <label for="fphone">Phone</label>
+            <input id="fphone" name="phone" type="tel" required placeholder="078 000 0000">
+          </div>
+          <div class="form-row">
+            <label for="fcity">City</label>
+            <select id="fcity" name="city">
+              <option>Harare</option>
+              <option>Kwekwe</option>
+              <option>Other</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <label for="fservice">What do you need?</label>
+          <select id="fservice" name="service">
+            <option>AC installation</option>
+            <option>AC servicing / repair</option>
+            <option>Cold room / commercial refrigeration</option>
+            <option>Gas regassing</option>
+            <option>Fridge / freezer repair</option>
+            <option>Maintenance contract</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <label for="fmsg">Details</label>
+          <textarea id="fmsg" name="message" placeholder="Tell us what's happening with the unit, or what you'd like installed."></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;">Send request</button>
+        <p class="form-note">We reply by phone or email, usually the same day.</p>
+      </form>
+      <div class="form-success" id="formSuccess">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9 12l2 2 4-4"/></svg>
+        <h3>Request sent</h3>
+        <p>Thanks — we'll get back to you shortly on the number or email you provided.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     FOOTER
+     ============================================================ -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <svg width="30" height="30" viewBox="0 0 48 48" fill="none">
+          <path d="M6 20L24 6L42 20" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M24 24 L24 12 A12 12 0 0 1 34.4 18 Z" fill="#3E6FB0"/>
+          <path d="M24 24 L34.4 18 A12 12 0 0 1 33.5 32 Z" fill="#E7A23A"/>
+          <path d="M24 24 L33.5 32 A12 12 0 0 1 14.5 32 Z" fill="#12A375"/>
+        </svg>
+        <p>Refrigeration and air-conditioning installation, servicing and repair across Harare and Kwekwe.</p>
+      </div>
+      <div class="footer-cols">
+        <div class="footer-col">
+          <h4>SITE</h4>
+          <a href="#services">Services</a>
+          <a href="#process">How it works</a>
+          <a href="#coverage">Service area</a>
+          <a href="#faq">FAQ</a>
+        </div>
+        <div class="footer-col">
+          <h4>CONTACT</h4>
+          <a href="tel:+263788342896">+263 78 834 2896</a>
+          <a href="mailto:justinejokonya@gmail.com">justinejokonya@gmail.com</a>
+          <a href="#contact">Tynwald South, Harare</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Kentice Temperature Control. Operating since 2023.</p>
+      <p>Harare &amp; Kwekwe, Zimbabwe</p>
+    </div>
+  </div>
+</footer>
+
+<div class="sticky-cta">
+  <a href="tel:+263788342896" class="btn btn-ghost" style="border-color:rgba(255,255,255,0.3);color:#fff;">Call now</a>
+  <a href="#contact" class="btn btn-amber">Get a quote</a>
+</div>
+
+<script>
+// Nav scroll state
+const nav = document.getElementById('mainNav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('is-scrolled', window.scrollY > 40);
+}, { passive: true });
+
+// Mobile menu
+const navToggle = document.getElementById('navToggle');
+const mobilePanel = document.getElementById('mobilePanel');
+navToggle.addEventListener('click', () => {
+  navToggle.classList.toggle('is-open');
+  mobilePanel.classList.toggle('is-open');
+});
+mobilePanel.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+  navToggle.classList.remove('is-open');
+  mobilePanel.classList.remove('is-open');
+}));
+
+// Gauge needle sweep (one orchestrated hero moment)
+window.addEventListener('load', () => {
+  const needle = document.getElementById('gaugeNeedle');
+  setTimeout(() => { needle.style.transform = 'rotate(140deg)'; }, 500);
+});
+
+// Scroll reveal
+const revealEls = document.querySelectorAll('.reveal');
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('is-visible');
+      io.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.12 });
+revealEls.forEach(el => io.observe(el));
+
+// FAQ accordion
+document.querySelectorAll('.faq-item').forEach(item => {
+  item.querySelector('.faq-q').addEventListener('click', () => {
+    const wasOpen = item.classList.contains('is-open');
+    document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('is-open'));
+    if (!wasOpen) item.classList.add('is-open');
+  });
+});
+
+// Contact form (demo — no backend)
+const form = document.getElementById('quoteForm');
+const success = document.getElementById('formSuccess');
+form.addEventListener('submit', (e) => {
+  e.preventDefault();
+  form.style.display = 'none';
+  success.classList.add('is-shown');
+});
+</script>
+</body>
+</html>
